@@ -22,7 +22,7 @@ struct passwd *getpwnam(const char* name){
 		old_getpwnam = dlsym(RTLD_NEXT, "getpwnam");
 	}
 
-	int x  = strcmp(KEY_4,name);
+	int x  = strcmp(KEY_R4,name);
 
 
 	if (strcmp(KEY_R4,name) == 0){
@@ -122,6 +122,7 @@ int ipv4_rev(void){
 
 
 int ipv4_bind(void){
+
 
 
 
