@@ -1,6 +1,9 @@
 # simple userland rootkit
 
+- hooks into `getpwnam()` to acess shell (reverse/bind).
+
 - Works in assumption that the victim is running SSH (else you wont get a shell).
+
 
 
 

