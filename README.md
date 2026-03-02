@@ -2,6 +2,17 @@
 
 <br>
 
+## Disclaimer
+
+<br>
+
+- This project is for EDUCATIONAL PURPOSES only, dont get any funny ideas.
+- The author of the project wont be responsible for any evil usage of the software.
+- Please understand the ideas being presented here and use at your own risk
+
+<br>
+<br>
+
 ## What's this?
 
 - __HIDES__ files, gives __BACKDOOR__.
@@ -18,16 +29,6 @@
 <br>
 <br>
 
-## Disclaimer
-
-<br>
-
-- This project is for EDUCATIONAL PURPOSES only, dont get any funny ideas.
-- The author of the project wont be responsible for any evil usage of the software.
-- Please understand the ideas being presented here and use at your own risk
-
-<br>
-<br>
 
 ### Usage
 
@@ -61,7 +62,6 @@ make all
 <br>
 <br>
 <br>
-
 
 ## about
 
