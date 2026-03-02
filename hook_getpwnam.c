@@ -1,3 +1,10 @@
+/* 
+ * Desc: Hooks in getpwnam to leverage username as a point of entry into system. Requires sshd to be running on victim system
+ *
+ * Author: s1ck
+ *
+ */
+
 #include <stdio.h>
 #include <unistd.h>
 #include <stdio.h>

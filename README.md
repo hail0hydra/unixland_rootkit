@@ -2,6 +2,10 @@
 
 <br>
 
+## What's this?
+
+- __HIDES__ files, gives __BACKDOOR__.
+
 - hooks into [`getpwnam()`](https://man.freebsd.org/cgi/man.cgi?query=getpwnam&sektion=3&format=html) to acess shell (reverse/bind).
 
 - Works in assumption that the victim is running SSH (else you wont get a shell).
@@ -52,3 +56,13 @@ make all
 - add port hiding in __netstat__
 
 - also port hiding for lsof, ss
+
+
+<br>
+<br>
+<br>
+
+
+## about
+
+this was just a fun prokect to understand how hooks work. How EDRs might be using such things to function. Next I will try to look into MICROSOFT DETOURS (maybe a small EDR coming up soon!).

